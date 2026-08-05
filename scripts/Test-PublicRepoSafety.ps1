@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 
 $forbiddenFilePattern = [regex]::new(
-    '(?i)(^|/)(?:\.env(?:\..*)?|local\.settings\.json|\.dev\.vars|terraform\.rc|\.terraformrc|backend\.hcl|infra/backend\.tf|.*\.tfbackend|.*\.tfstate(?:\..*)?|.*\.tfvars(?:\.json)?|.*\.auto\.tfvars(?:\.json)?|.*\.(?:tfplan|plan)|.*\.(?:pem|pfx|p12|key|publishsettings)|azureProfile\.json|msal_token_cache\..*|\.azure/insights\.json)$'
+    '(?i)(^|/)(?:\.env(?:\..*)?|local\.settings\.json|\.dev\.vars|terraform\.rc|\.terraformrc|backend\.hcl|infra/backend\.tf(?:\.teardown-backup)?|(?:override|.*_override)\.tf|deployment/.*\.local\.json|.*\.tfbackend|.*\.tfstate(?:\..*)?|.*\.tfvars(?:\.json)?|.*\.auto\.tfvars(?:\.json)?|.*\.(?:tfplan|plan)|.*\.(?:pem|pfx|p12|key|publishsettings)|azureProfile\.json|msal_token_cache\..*|\.azure/insights\.json)$'
 )
 
 $secretPatterns = @(

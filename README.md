@@ -77,7 +77,37 @@ Prerequisites: PowerShell 7+ and Terraform 1.11 or later.
 ./scripts/Test-Foundation.ps1
 ```
 
-No deployment has been performed. Start with [docs/deployment.md](docs/deployment.md) after reviewing the [approved plan](.azure/infrastructure-plan.json) and [governance baseline](docs/governance-baseline.md).
+## Deploy
+
+The interactive wrapper creates ignored local JSON variable files, prompts for missing values, validates Azure and Fabric prerequisites, runs Terraform plan, and requires an exact confirmation before applying:
+
+```powershell
+./scripts/Deploy-FabricFoundation.ps1
+```
+
+Run the stages in order: `bootstrap`, `dev`, then `prod`. To generate a plan without applying:
+
+```powershell
+./scripts/Deploy-FabricFoundation.ps1 -Stage dev -PlanOnly
+```
+
+No deployment has been performed. Read [docs/deployment.md](docs/deployment.md) before deploying, and review the [approved plan](.azure/infrastructure-plan.json) and [governance baseline](docs/governance-baseline.md).
+
+## Teardown
+
+Review the complete reverse-order teardown without changing resources:
+
+```powershell
+./scripts/Destroy-FabricFoundation.ps1 -PlanOnly
+```
+
+Run the guarded interactive teardown only after reviewing those plans:
+
+```powershell
+./scripts/Destroy-FabricFoundation.ps1
+```
+
+The script destroys production, development, then bootstrap resources; safely moves bootstrap state local before removing its storage account; and removes generated local deployment files only after Terraform reports no managed resources. It does not change manually configured Fabric tenant settings, Entra objects, GitHub settings, or Azure provider registration. See [docs/deployment.md](docs/deployment.md#complete-teardown) for the confirmations, recovery behavior, and cleanup boundary.
 
 ## Primary Guidance
 

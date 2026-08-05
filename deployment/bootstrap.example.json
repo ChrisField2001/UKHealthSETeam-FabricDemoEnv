@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "subscription": "",
+  "location": "uksouth",
+  "resourceSuffix": "",
+  "owner": "",
+  "costCenter": "",
+  "githubRepository": "",
+  "budgets": {
+    "devAmount": 0,
+    "prodAmount": 0,
+    "startDate": null,
+    "contactEmails": []
+  },
+  "enableDeleteLocks": true,
+  "stateBackend": {
+    "resourceGroupName": "",
+    "storageAccountName": "",
+    "containerName": "tfstate",
+    "key": "bootstrap.tfstate"
+  }
+}

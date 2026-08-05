@@ -19,6 +19,7 @@ terraform.rc
 *.tfbackend
 backend.hcl
 /infra/backend.tf
+/infra/backend.tf.teardown-backup
 
 # Local credentials and certificates
 .env
@@ -37,6 +38,7 @@ local.settings.json
 .azure/insights.json
 .azure/*.local.json
 .azure/auth*
+/deployment/*.local.json
 azureProfile.json
 msal_token_cache.*
 

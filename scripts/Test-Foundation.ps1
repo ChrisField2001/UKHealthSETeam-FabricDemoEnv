@@ -33,7 +33,38 @@ Push-Location $repoRoot
 try {
     & "$PSScriptRoot/Test-PublicRepoSafety.ps1" -IncludeHistory
 
+    foreach ($jsonTemplate in Get-ChildItem (Join-Path $repoRoot 'deployment') -Filter '*.example.json') {
+        Get-Content -LiteralPath $jsonTemplate.FullName -Raw | ConvertFrom-Json -Depth 20 | Out-Null
+    }
+
+    foreach ($scriptPath in @(
+            (Join-Path $PSScriptRoot 'Deploy-FabricFoundation.ps1'),
+            (Join-Path $PSScriptRoot 'Destroy-FabricFoundation.ps1'),
+            (Join-Path $PSScriptRoot 'Test-DeploymentWrapper.ps1'),
+            (Join-Path $PSScriptRoot 'Test-TeardownWrapper.ps1')
+        )) {
+        $tokens = $null
+        $parseErrors = $null
+        [System.Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$parseErrors) | Out-Null
+        if ($parseErrors.Count -gt 0) {
+            throw "PowerShell parser errors found in $scriptPath."
+        }
+    }
+
+    & "$PSScriptRoot/Test-DeploymentWrapper.ps1"
+    & "$PSScriptRoot/Test-TeardownWrapper.ps1"
+
     Invoke-CheckedCommand -Executable 'terraform' -Arguments @('fmt', '-check', '-recursive', 'infra')
+
+    $teardownOverridePath = Join-Path $repoRoot 'infra/teardown_override.tf'
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'infra/teardown_override.tf.example') -Destination $teardownOverridePath
+    try {
+        Invoke-CheckedCommand -Executable 'terraform' -Arguments @('-chdir=infra', 'init', '-backend=false', '-lockfile=readonly', '-input=false')
+        Invoke-CheckedCommand -Executable 'terraform' -Arguments @('-chdir=infra', 'validate')
+    }
+    finally {
+        Remove-Item -LiteralPath $teardownOverridePath -Force -ErrorAction SilentlyContinue
+    }
 
     foreach ($terraformRoot in $terraformRoots) {
         Write-Output "Validating $terraformRoot"

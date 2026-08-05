@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "subscription": "",
+  "resourceSuffix": "",
+  "owner": "",
+  "costCenter": "",
+  "capacitySku": "F2",
+  "fabricLoginScope": "",
+  "additionalCapacityAdministrators": [],
+  "workspaceGroups": {
+    "admin": "",
+    "contributor": "",
+    "viewer": ""
+  },
+  "stateBackend": {
+    "resourceGroupName": "",
+    "storageAccountName": "",
+    "containerName": "tfstate",
+    "key": "dev.tfstate"
+  }
+}

@@ -1,0 +1,35 @@
+resource "azurerm_resource_group" "platform" {
+  lifecycle {
+    prevent_destroy = false
+  }
+}
+
+resource "azurerm_resource_group" "prod" {
+  lifecycle {
+    prevent_destroy = false
+  }
+}
+
+resource "azurerm_storage_account" "state" {
+  lifecycle {
+    prevent_destroy = false
+  }
+}
+
+resource "azurerm_storage_container" "state" {
+  lifecycle {
+    prevent_destroy = false
+  }
+}
+
+resource "azurerm_management_lock" "platform" {
+  lifecycle {
+    prevent_destroy = false
+  }
+}
+
+resource "azurerm_management_lock" "prod" {
+  lifecycle {
+    prevent_destroy = false
+  }
+}

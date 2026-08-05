@@ -35,11 +35,13 @@ These are demo objectives, not service-level agreements.
 | Scope | RPO target | RTO target | Recovery source |
 | --- | --- | --- | --- |
 | Azure/Fabric infrastructure definitions | Last merged commit | Four business hours | Git plus versioned Terraform state |
-| Terraform state | Last successful state write | Four business hours | GZRS Blob versions and soft delete |
+| Terraform state | Last successful state write | Four business hours | GZRS Blob versions and soft delete while the state account exists; verified local state during teardown |
 | Synthetic demo data | Regenerable | One business day | Approved generation or ingestion process |
 | Fabric solution items | Not established yet | Not established yet | Must be defined when item definitions are added |
 
 Do not claim Fabric item recovery from Terraform alone. Once solution items exist, version their definitions, define deployment sequencing and post-deploy actions, enable tenant Item Recovery, and test restoration.
+
+Blob versioning and soft delete protect normal state operations only while the storage account remains available. Complete teardown intentionally destroys that account after moving and verifying bootstrap state locally. Do not assume Blob retention or storage-account recovery will remain available afterward; until bootstrap destruction succeeds, the retained local state file is the authoritative recovery source.
 
 ## Recovery Procedure
 
