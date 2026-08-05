@@ -1,0 +1,47 @@
+# Terraform runtime and state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfbackend
+backend.hcl
+/infra/backend.tf
+
+# Local credentials and certificates
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.pfx
+*.p12
+*.key
+*.publishsettings
+local.settings.json
+.dev.vars
+
+# Local Azure and Fabric context
+.azure/insights.json
+.azure/*.local.json
+.azure/auth*
+azureProfile.json
+msal_token_cache.*
+
+# Generated diagnostics and editor state
+*.log
+.vscode/settings.local.json
+.DS_Store
+Thumbs.db

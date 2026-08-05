@@ -1,0 +1,10 @@
+resource_suffix = "demo01"
+owner           = "replace-with-team-or-role"
+cost_center     = "replace-with-cost-center"
+
+workspace_role_assignments = {
+  admins = {
+    principal_id = "replace-with-entra-group-object-id"
+    role         = "Admin"
+  }
+}

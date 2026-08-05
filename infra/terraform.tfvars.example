@@ -1,0 +1,9 @@
+resource_suffix = "demo01"
+owner           = "replace-with-team-or-role"
+cost_center     = "replace-with-cost-center"
+github_repository = "replace-with-owner/repository"
+
+# Budgets are omitted when amounts are zero. Supply contacts only in an ignored
+# local tfvars file or through TF_VAR_budget_contact_emails.
+dev_budget_amount  = 0
+prod_budget_amount = 0

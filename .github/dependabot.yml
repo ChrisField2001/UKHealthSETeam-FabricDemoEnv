@@ -1,0 +1,47 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+  - package-ecosystem: terraform
+    directory: /infra
+    schedule:
+      interval: weekly
+    groups:
+      terraform-providers:
+        patterns:
+          - '*'
+
+  - package-ecosystem: terraform
+    directory: /infra/modules/fabric_environment
+    schedule:
+      interval: weekly
+    groups:
+      terraform-providers:
+        patterns:
+          - '*'
+
+  - package-ecosystem: terraform
+    directory: /infra/environments/dev
+    schedule:
+      interval: weekly
+    groups:
+      terraform-providers:
+        patterns:
+          - '*'
+
+  - package-ecosystem: terraform
+    directory: /infra/environments/prod
+    schedule:
+      interval: weekly
+    groups:
+      terraform-providers:
+        patterns:
+          - '*'
