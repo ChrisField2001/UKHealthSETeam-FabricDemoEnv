@@ -9,7 +9,7 @@ terraform {
 
     fabric = {
       source  = "microsoft/fabric"
-      version = "= 1.12.0"
+      version = "1.12.1"
     }
   }
 }
