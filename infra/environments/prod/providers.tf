@@ -4,12 +4,12 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "= 5.0.1"
+      version = "5.1.0"
     }
 
     fabric = {
       source  = "microsoft/fabric"
-      version = "= 1.12.0"
+      version = "1.12.1"
     }
   }
 }
